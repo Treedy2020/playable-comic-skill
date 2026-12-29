@@ -245,7 +245,7 @@ function illustrator(canvas) {
 
   // A single follow-through, seen from behind. Separate ink shadows keep
   // the elbow, palm, wrist tape, number and folds clear against the sun.
-  function shooter(n) {
+  function shooter(n,team) {
     g.save();g.transform(1,0,.48,1,-236,0)
     p('M869 517Q833 453 825 387L806 221L789 180L792 158L766 114Q763 103 772 104L804 142L796 82Q799 70 807 84L827 138L834 80Q841 66 844 86L845 145L858 102Q867 92 867 110L859 163L877 142Q889 140 882 160L857 204L854 228L896 351L967 444Z',skin,ink,8)
     p('M858 168L834 215L872 357L848 391L875 496L947 441L892 344L853 222Z',shadow,null)
@@ -271,7 +271,7 @@ function illustrator(canvas) {
     p('M764 581L794 507L853 458L795 549L772 618L847 578L741 665ZM1042 605L982 514L1011 608L966 573L1028 709L944 689L1051 765L1020 707L1035 699Z',blue,null)
     p('M744 696L850 690L779 711L721 778L757 756L713 830L683 826L704 733ZM1031 781L973 727L1049 769L1068 836L1010 841L973 793Z',blue,null)
     g.save();g.translate(897,540);g.rotate(-.082);g.transform(1,0,-.07,1,0,0)
-    label('T I D E',0,-39,49,186,paper)
+    label(Array.from(team).join(' '),0,-39,49,186,paper)
     g.font='1000 207px Arial,sans-serif';g.textAlign='center';g.lineWidth=12;g.strokeStyle=red
     g.strokeText(n,-2,92,215)
     label(n,-2,92,207,215,paper)
@@ -292,7 +292,7 @@ function illustrator(canvas) {
       line(1440,y,1300-rnd()*250,y+90+rnd()*120,paper,1+rnd()*6)
     }
     ball(1371,-2,125,-.49)
-    shooter(s.beats.at(-1).actor)
+    shooter(s.beats.at(-1).actor,s.teams[0])
     g.save();g.translate(74,95);g.transform(1,-.044,-.135,1,0,0)
     box(8,-19,218,47,ink)
     label('GAME  /  01',117,6,26,188,paper)
@@ -914,6 +914,9 @@ function playStep(dt){
   }
   if(age>=beat.windowMs)return launch(false,catching?'lost':'over',[200,171])
   drawControl()
+  // Hold the illustrated pose while charging. The meter, pointer and clock
+  // update every frame without redrawing the court behind them.
+  if(!catching&&age>0&&(low||press!==null))return
   view.action(beat,age,catching?clamp(age/beat.arrivalMs):0,-1,false,[0,0],low)
 }
 function animate(now){

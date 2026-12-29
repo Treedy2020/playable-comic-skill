@@ -1,6 +1,6 @@
 # Playable Comic
 
-[中文](README.md) · [Download ZIP](https://github.com/Treedy2020/playable-comic-skill/archive/refs/heads/main.zip) · [Agent instructions](skills/playable-comic/SKILL.md)
+[中文](README.md) · [22-second preview](docs/walkthrough.webp) · [Download ZIP](https://github.com/Treedy2020/playable-comic-skill/archive/refs/heads/main.zip) · [Agent instructions](skills/playable-comic/SKILL.md)
 
 A basketball arrives from the far side of a comic panel. Move to the catch point, hold until it reaches your hands, then send it to the open player. After the shot, the camera returns to the page.
 
@@ -10,9 +10,11 @@ A basketball arrives from the far side of a comic panel. Move to the catch point
 
 ## Install the skill
 
-Copy the complete [skills/playable-comic](skills/playable-comic) directory into your agent’s skills directory. For Codex, run the following from the repository root. The last command skips an existing installation.
+Copy the complete [skills/playable-comic](skills/playable-comic) directory into your agent’s skills directory. For Codex, run these commands in a terminal. Skip the first two lines if you already have the repository open. The last command skips an existing installation.
 
 ```sh
+git clone --depth 1 https://github.com/Treedy2020/playable-comic-skill.git
+cd playable-comic-skill
 dest="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$dest"
 test ! -e "$dest/playable-comic" && cp -R skills/playable-comic "$dest/"
@@ -51,6 +53,6 @@ Our full chapter used 28 spreads, nine inputs and eight possible points. The cam
 
 ## Verification
 
-Run `python3 -m unittest discover -s tests -v` from the root. With Node.js, Playwright and Chromium installed, run `node tests/browser.cjs`. It drives the UI with a test clock and checks desktop controls, simulated touch, pause, retries, scoring and spectator mode.
+Run `python3 -m unittest discover -s tests -v` from the root. With Node.js, Playwright and Chromium installed, run `node tests/browser.cjs`. It drives the UI with a test clock and checks desktop controls, simulated touch, pause, retries, scoring and spectator mode. Run `node tests/realtime.cjs` to play with real mouse events on the browser clock.
 
 [MIT](LICENSE) covers the original tools, docs and sample in this repository. Imported content retains its own terms.

@@ -310,6 +310,9 @@ function playStep(dt){
   }
   if(age>=beat.windowMs)return launch(false,catching?'lost':'over',[200,171])
   drawControl()
+  // Hold the illustrated pose while charging. The meter, pointer and clock
+  // update every frame without redrawing the court behind them.
+  if(!catching&&age>0&&(low||press!==null))return
   view.action(beat,age,catching?clamp(age/beat.arrivalMs):0,-1,false,[0,0],low)
 }
 function animate(now){
