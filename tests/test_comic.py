@@ -119,6 +119,39 @@ class Project(unittest.TestCase):
         self.write(self.story, a)
         self.assertEqual(comic.load(self.folder, public=True)[1], {})
 
+    def test_build_is_reproducible(self):
+        target = self.folder / "game.html"
+        self.run_cli("build", "-o", str(target))
+        self.assertEqual(target.read_text(encoding="utf-8"), comic.render(self.folder))
+        self.assertNotIn("/*DATA*/", target.read_text(encoding="utf-8"))
+        self.run_cli("build", "-o", str(target), success=False)
+
+    def test_no_local_material_in_build(self):
+        a = self.audio()
+        self.write(self.story, a)
+        target = self.folder / "denied.html"
+        self.run_cli("build", "-o", str(target), success=False)
+        self.assertFalse(target.exists())
+        a["cue"]["scope"] = "publish"
+        self.write(self.story, a)
+        html = comic.render(self.folder)
+        self.assertNotIn("private-note-123", html)
+        self.assertNotIn("media/test.wav", html)
+        self.assertIn("data:audio/wav;base64,", html)
+
+    def test_untrusted_text_stays_in_json(self):
+        phrase = "</script><script>window.test=1</script>"
+        self.beats[0]["line"]["en"] = phrase
+        self.write(self.story)
+        html = comic.render(self.folder)
+        self.assertNotIn(phrase, html)
+        payload = html.split('type="application/json">', 1)[1].split("</script>", 1)[0]
+        self.assertEqual(json.loads(payload)["story"]["beats"][0]["line"]["en"], phrase)
+
+    def test_committed_example(self):
+        self.assertEqual((ROOT / "demo.html").read_text(encoding="utf-8"),
+                         comic.render(SKILL / "assets" / "starter"))
+
     def test_doc_links(self):
         for page in [ROOT / "README.md", *SKILL.rglob("*.md")]:
             for link in re.findall(r"\[[^]]+\]\(([^)]+)\)", page.read_text(encoding="utf-8")):

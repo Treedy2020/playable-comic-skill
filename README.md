@@ -1,6 +1,10 @@
 # Playable Comic · 可玩的漫画
 
+[English](README.en.md) · [下载 ZIP](https://github.com/Treedy2020/playable-comic-skill/archive/refs/heads/main.zip) · [安装 Skill](#装成-skill)
+
 **把一格漫画里的决定，交到读者手上。** 翻过几页，球从画面深处飞来。你把手移到落点，接住，再传给空位队友。球穿网后，镜头回到下一格。
+
+![《最后六秒》原创示例封面，12 号球员跳投](docs/cover.jpg)
 
 这个 Agent Skill 整理了一款篮球互动漫画从分镜、素材到录屏的做法。案例把最后一分钟编排成 **28 个跨页、9 次操作、8 分个人得分**。示例《最后六秒》采用虚构队伍。全程可用本地工具，不依赖原项目、漫画原卷或音频包。
 
@@ -8,12 +12,15 @@
 
 ## 先跑一个回合
 
-需要 Python 3.10 或更新版本。以下命令在仓库根目录运行。
+**想直接试玩**，下载 ZIP，解压后用浏览器打开根目录的 [demo.html](demo.html)。不需要安装依赖或启动服务器。右上角切换中文、日文、英文，设置里能单独指定纸面文字与底字幕。默认日文。鼠标或触屏均可玩，键盘用方向键移动、空格按住和松开。
+
+**想换成自己的故事**，在仓库根目录运行以下命令。需要 Python 3.10 或更新版本。
 
 ```sh
 python3 skills/playable-comic/scripts/comic.py new six-seconds
 python3 skills/playable-comic/scripts/comic.py check six-seconds --public
 python3 skills/playable-comic/scripts/comic.py plan six-seconds
+python3 skills/playable-comic/scripts/comic.py build six-seconds -o my-game.html
 ```
 
 |比赛钟|画面里的决定|玩家动作|成功后比分|
@@ -21,6 +28,8 @@ python3 skills/playable-comic/scripts/comic.py plan six-seconds
 |0:06.0|2 号将球送向 6 号|移动至呼吸圈，按住迎球|62–63|
 |0:03.8|6 号看见弱侧的 12 号|对准队友，蓄力到绿区后松开|62–63|
 |0:01.2|12 号获得投篮空间|瞄准篮圈，掌握出手时机|64–63|
+
+![瞄准 12 号队友，指针进入绿区后松开传球](docs/pass.jpg)
 
 打开生成的 `story.json` 改剧情，按 `production.csv` 备料，按 `materials.json` 登记素材。见 [分镜字段与计时](skills/playable-comic/references/format.md)。检查器能发现传错人、重复操作 ID、画框越界、操作窗口不可达和误用本地素材等问题。
 
@@ -41,6 +50,8 @@ test ! -e "$dest/playable-comic" && cp -R skills/playable-comic "$dest/"
 ## 开发与发布
 
 - 用 `python3 -m unittest discover -s tests -v` 运行检查器测试。
+- 装有 Node.js、Playwright 和 Chromium 时，用 `node tests/browser.cjs` 跑键鼠与触屏模拟测试。测试从封面进入，实际按下与松开，检查传错人、超时、重试和观战结算。
+- 浏览器样例是轻量二维原型。制作复盘另讲完整章节所用的三维球场、角色贴图、飞身救球和多轨配音。改动模板后，在新文件上执行 build、检查试玩结果，再更新根目录的 demo.html。
 - [制作表 CSV](skills/playable-comic/assets/starter/production.csv) 可以直接交给画师、剪辑和音频伙伴。授权记录与私有原件请留在自己的项目里。
 - [MIT](LICENSE) 适用于这里的原创工具、示例与文档。自行导入的漫画、角色、录音和音乐按各自授权处理。
 

@@ -22,8 +22,10 @@ description: 将原创或获准使用的漫画、分镜、比赛文字战报做�
 python3 scripts/comic.py new /tmp/my-comic
 python3 scripts/comic.py check /tmp/my-comic
 python3 scripts/comic.py plan /tmp/my-comic
+python3 scripts/comic.py build /tmp/my-comic -o /tmp/first-play.html
 ```
 
+- 用浏览器打开生成的单文件 HTML。它包含原创球场、三语 UI、独立字幕、短音效、读页、观战与计分模式，适合试节奏。生成器只收录已引用、标为可发布的媒体，拒绝覆盖现有文件。
 - 按 [数据约定](references/format.md) 修改 `story.json`，逐镜核对传球方向与下一镜持球人、画框、落点和可操作时长。输出中每一行的比分假设前面全部成功。
 - 先做接球、传给指定队友、队友起跳出手三个操作。第一个有效提示要尽早出现。保留从头读的入口和无计分观战。
 - 已有原型时，先复现最影响体验的一次失败，记录输入和画面坐标，再改判定。不靠扩大所有容错或直接加分修复。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a playable comic and turn its storyboard into a shot list. Python 3.10+."""
+"""Create, check and build a portable interactive comic. Python 3.10+."""
 import argparse
 import base64
 import json
@@ -231,19 +231,42 @@ def plan(story):
                          b["line"][story["language"]["subtitles"]]])
 
 
+def render(project):
+    """Embed only referenced, publishable media. Never put private file paths into the player."""
+    story, media = load(project, public=True)
+    data = json.dumps(dict(story=story, media=media), ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":"))
+    data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    root = ASSETS / "player"
+    parts = {"STYLE": "style.css", "ART": "art.js", "PLAYER": "player.js"}
+    html = (root / "index.html").read_text(encoding="utf-8")
+    for token, file in parts.items():
+        html = html.replace("/*" + token + "*/", (root / file).read_text(encoding="utf-8"))
+    return html.replace("/*DATA*/", data)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     subs = cli.add_subparsers(dest="cmd", required=True)
-    for name in ("new", "check", "plan"):
+    for name in ("new", "check", "plan", "build"):
         sub = subs.add_parser(name)
         sub.add_argument("project", type=Path)
         if name == "check":
             sub.add_argument("--public", action="store_true")
+        elif name == "build":
+            sub.add_argument("-o", "--out", type=Path, required=True)
     args = cli.parse_args()
     if args.cmd == "new":
         shutil.copytree(ASSETS / "starter", args.project)
         (args.project / "media").mkdir()
         print(f"Created {args.project}")
+        return
+    if args.cmd == "build":
+        need(args.out.suffix.lower() == ".html", "output", "use a new .html file")
+        html = render(args.project)
+        with args.out.open("x", encoding="utf-8", newline="\n") as out:
+            out.write(html)
+        print(f"Built {args.out}")
         return
     story, media = load(args.project, getattr(args, "public", False))
     if args.cmd == "plan":

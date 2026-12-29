@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;media-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#efeada">
+<title>Playable Comic</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main>
+  <header>
+    <button class="brand" id="home" aria-label="Home">
+      <svg width="36" height="31" viewBox="0 0 36 31" aria-hidden="true">
+        <path fill="#101f28" d="M5 1h30l-5 29H0z"/>
+        <path fill="#fbf4df" d="M9 5h9l-1.4 9h-9zm-2 12h9l-1.5 9h-9zM21 5h9l-3.5 21h-9z"/>
+        <path fill="#ed4b2c" d="m12 8 10 7-13 6z"/>
+      </svg>
+      <span>PLAYABLE <em>COMIC</em></span>
+    </button>
+    <nav>
+      <div class="locale">
+        <button lang="ja" data-locale="ja">日本語</button>
+        <button lang="zh" data-locale="zh">中文</button>
+        <button lang="en" data-locale="en">EN</button>
+      </div>
+      <button id="sound" class="icon">
+        <svg width="21" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+          <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+          <path d="M16 7q4 5 0 10M19 4q7 8 0 16" class="wave"/><path d="m16 9 6 6m0-6-6 6" class="mute"/>
+        </svg>
+      </button>
+      <button class="icon" id="settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 6h5m5 0h10M2 18h11m5 0h4"/><circle cx="9" cy="6" r="2.7"/><circle cx="15" cy="18" r="2.7"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <section id="card">
+    <div id="frame" tabindex="0" role="group" aria-describedby="guide">
+      <canvas id="art" width="1440" height="810"></canvas>
+      <div id="liveBar" hidden>
+        <div id="role"></div><span id="clock"></span><div id="gameScore"></div>
+      </div>
+      <div id="target" hidden><span></span></div>
+      <div id="pointer" hidden></div>
+      <div id="subtitle" hidden></div>
+      <div id="curtain" hidden>
+        <div class="sheet">
+          <small id="resultTag"></small>
+          <h1 id="resultTitle"></h1>
+          <p id="resultBody"></p>
+          <button id="again" class="primary"></button>
+          <button id="closeRun"></button>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <div id="start" class="row">
+        <div id="blurb"></div>
+        <div class="modes">
+          <button id="read"></button>
+          <button id="watch"></button>
+          <button id="play" class="primary"></button>
+        </div>
+      </div>
+      <div id="transport" class="row" hidden>
+        <div id="beatNo"></div>
+        <div class="instruction">
+          <strong id="guide" role="status" aria-live="polite"></strong>
+          <div id="meter" hidden><div id="power"></div><div id="zone"></div><b id="needle"></b></div>
+        </div>
+        <span id="seconds"></span>
+        <button id="prev" hidden></button><button id="next" hidden></button>
+        <button id="pause"></button>
+      </div>
+      <div id="deadline"></div>
+    </div>
+  </section>
+  <footer>
+    <span id="legend"></span><span id="tag"></span>
+  </footer>
+</main>
+<dialog id="dialog">
+  <form method="dialog">
+    <h2 id="labelSettings"></h2>
+    <label><span id="labelPage"></span><select id="pageLanguage"></select></label>
+    <label><span id="labelSubs"></span><select id="subLanguage"></select></label>
+    <label><span id="labelMotion"></span><input type="checkbox" id="reduced"></label>
+    <p id="credit"></p>
+    <button id="done" class="primary"></button>
+  </form>
+</dialog>
+<script id="story" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+/*ART*/
+/*PLAYER*/
+</script>
+</body>
+</html>
