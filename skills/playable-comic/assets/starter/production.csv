@@ -1,0 +1,12 @@
+item,beat,purpose,minimum,production_target,source_or_artist,rights_for_release,credit,review
+script,all,score and possession,story.json,lock score events and speaker order,,,,draft
+cover,cover,book cover,procedural,cover and spine with title safe area,,,,optional
+spread,outlet,reading art,procedural,Japanese right-bound spread in clean RGB,,,,optional
+pose-a,outlet,player 6 receiving,procedural,full figure with ankle and two wrist anchors,,,,optional
+pose-b,cut,player 12 break,procedural,three-quarter view with hand target and floor contact,,,,optional
+pose-c,buzzer,jump shot,procedural,gather release follow-through and landing,,,,optional
+court,all,play space,procedural,clear near and far layers with hoop coordinates,,,,optional
+voice,outlet,opening line,text only,Japanese voice with English timed caption,,,,optional
+fx,all,turns and impacts,generated noise,isolated page sneaker palm rim crowd and buzzer,,,,optional
+score,all,optional music,silence,cleared instrumental stem with loop and end cues,,,,optional
+qa,all,review and delivery,offline html,mouse and touch tests then 1080p60 recording,,,,draft

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Playable Comic · 可玩的漫画"
+  short_description: "把分镜做成能翻页、接球、传球、投篮和计分的互动漫画，附素材清单与离线样例"
+  default_prompt: "用 $playable-comic 把我的分镜做成日文默认、中英可选的互动漫画。先列素材缺口，再做一个可试玩的接球、传球、投篮回合，验证计分和发布包。"
